@@ -1,0 +1,47 @@
+﻿@model practica_final.Models.Afiliado
+
+@{
+    ViewData["Title"] = "Detalles del Afiliado";
+}
+
+<div class="card shadow-sm p-4 mt-4">
+    <h2 class="text-center mb-4">Detalles del Afiliado</h2>
+    <hr />
+
+    <dl class="row">
+        <dt class="col-sm-3">Apellido</dt>
+        <dd class="col-sm-9">@Model.Apellido</dd>
+
+        <dt class="col-sm-3">Nombre</dt>
+        <dd class="col-sm-9">@Model.Nombre</dd>
+
+        <dt class="col-sm-3">DNI</dt>
+        <dd class="col-sm-9">@Model.DNI</dd>
+
+        <dt class="col-sm-3">Fecha de Nacimiento</dt>
+        <dd class="col-sm-9">@Model.fechaNacimiento.ToString("dd/MM/yyyy")</dd>
+
+        <dt class="col-sm-3">Fotografía</dt>
+        <dd class="col-sm-9">
+            @if (!string.IsNullOrEmpty(Model.Foto))
+            {
+                <img src="~/Fotografia/@Model.Foto"
+                     class="img-thumbnail shadow-sm"
+                     style="max-width:150px;"
+                     alt="Foto del afiliado" />
+            }
+            else
+            {
+                <img src="~/img/default-user.png"
+                     class="img-thumbnail shadow-sm"
+                     style="max-width:150px;"
+                     alt="Sin foto" />
+            }
+        </dd>
+    </dl>
+
+    <div class="mt-3">
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Editar</a>
+        <a asp-action="Index" class="btn btn-secondary ms-2">Volver a la lista</a>
+    </div>
+</div>

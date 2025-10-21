@@ -1,0 +1,72 @@
+﻿@model IEnumerable<practica_final.Models.TicketDetalle>
+<div class="card shadow-sm p-3 mb-4">
+@{
+    ViewData["Title"] = "Detalle Tickets";
+}
+
+<h1>Detalle de los tickets</h1>
+
+<p>
+    <a asp-action="Create">Crear Nuevo</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.DescripcionPedido)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.fechaEstado)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ticket)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.estado)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.DescripcionPedido</td>
+                    <td>@item.fechaEstado.ToString("dd/MM/yyyy")</td>
+                    <td>@($"{item.ticket?.afiliado?.Apellido}, {item.ticket?.afiliado?.Nombre}")</td>
+                    <td>@item.estado?.Descripcion</td>
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@item.Id">Editar</a> |
+                        <a asp-action="Details" asp-route-id="@item.Id">Detalles</a> |
+                        <a asp-action="Delete" asp-route-id="@item.Id">Eliminar</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+</table>
+    <div class="d-flex justify-content-center mt-4">
+        <nav>
+            <ul class="pagination">
+
+               
+                <li class="page-item @(ViewBag.Page <= 1 ? "disabled" : "")">
+                    <a class="page-link" asp-action="Index" asp-route-page="@(ViewBag.Page - 1)">Anterior</a>
+                </li>
+
+               
+                @for (int i = 1; i <= ViewBag.TotalPages; i++)
+                {
+                    <li class="page-item @(i == ViewBag.Page ? "active" : "")">
+                        <a class="page-link" asp-action="Index" asp-route-page="@i">@i</a>
+                    </li>
+                }
+
+                
+                <li class="page-item @(ViewBag.Page >= ViewBag.TotalPages ? "disabled" : "")">
+                    <a class="page-link" asp-action="Index" asp-route-page="@(ViewBag.Page + 1)">Siguiente</a>
+                </li>
+
+            </ul>
+        </nav>
+    </div>
+</div>

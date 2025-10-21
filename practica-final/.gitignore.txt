@@ -1,0 +1,18 @@
+﻿# Archivos binarios y compilados
+bin/
+obj/
+
+# Configuración de Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Configuración local
+appsettings.Development.json
+
+# Paquetes NuGet
+*.nupkg
+*.snupkg
+packages/

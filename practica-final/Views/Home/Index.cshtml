@@ -1,0 +1,30 @@
+﻿@model IEnumerable<practica_final.Models.Ticket> 
+<div class="card shadow-sm p-3 mb-4">
+@{
+    ViewData["Title"] = "Inicio";
+}
+
+<h2 class="mb-4">Tickets pendientes</h2>
+
+<div class="row">
+    @foreach (var ticket in Model)
+    {
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        @ticket.afiliado.Apellido, @ticket.afiliado.Nombre
+                    </h5>
+                    <p class="card-text">
+                        <strong>Fecha solicitud:</strong> @ticket.FechaSolicitud.ToString("dd/MM/yyyy") <br />
+                        <strong>Observación:</strong> @ticket.Observacion
+                    </p>
+                    <a asp-controller="Tickets" asp-action="Details" asp-route-id="@ticket.Id" class="btn btn-primary btn-sm">
+                        Ver detalle
+                    </a>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+</div>

@@ -1,0 +1,110 @@
+﻿@model X.PagedList.IPagedList<practica_final.Models.Ticket>
+@using X.PagedList
+@using X.PagedList.Mvc.Core
+<div class="card shadow-sm p-3 mb-4">
+@{
+    ViewData["Title"] = "Listado de Tickets";
+}
+
+<h1>Listado de Tickets</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Crear Nuevo</a>
+</p>
+
+
+<form method="get" asp-action="Index" class="mb-3">
+    <div class="row">
+        <div class="col-md-4">
+            <input type="text" name="searchApellido"
+                   value="@Context.Request.Query["searchApellido"]"
+                   class="form-control" placeholder="Buscar por Apellido" />
+        </div>
+        <div class="col-md-4">
+            <input type="date" name="searchFecha"
+                   value="@Context.Request.Query["searchFecha"]"
+                   class="form-control" placeholder="Buscar por Fecha" />
+        </div>
+        <div class="col-md-4">
+            <button type="submit" class="btn btn-primary">Filtrar</button>
+            <a asp-action="Index" class="btn btn-secondary">Limpiar</a>
+        </div>
+    </div>
+</form>
+
+
+<form asp-action="ImportarExcel" method="post" enctype="multipart/form-data" class="mb-4">
+    <div class="row">
+        <div class="col-md-6">
+            <input type="file" name="archivos" id="arch" class="form-control" required />
+        </div>
+        <div class="col-md-6">
+            <button type="submit" class="btn btn-success">Importar Excel</button>
+        </div>
+    </div>
+</form>
+
+    @if (TempData["Mensaje"] != null)
+    {
+        <div class="alert alert-success">@TempData["Mensaje"]</div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">@TempData["Error"]</div>
+    }
+
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.FirstOrDefault().FechaSolicitud)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.FirstOrDefault().Observacion)
+            </th>
+                <th>Afiliado</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.FechaSolicitud)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Observacion)
+                </td>
+                <td>
+                    @item.afiliado?.Apellido, @item.afiliado?.Nombre
+                </td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id">Editar</a> |
+                    <a asp-action="Details" asp-route-id="@item.Id">Detalles</a> |
+                    <a asp-action="Delete" asp-route-id="@item.Id">Eliminar</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+
+<div class="d-flex justify-content-center">
+    @Html.PagedListPager(
+            Model,
+            page => Url.Action("Index", new
+            {
+                page,
+                searchApellido = Context.Request.Query["searchApellido"],
+                searchFecha = Context.Request.Query["searchFecha"]
+            }),
+            new PagedListRenderOptions
+    {
+        LiElementClasses = new[] { "page-item" },
+        PageClasses = new[] { "page-link" }
+    }
+            )
+</div>
+</div>
